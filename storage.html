@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local & Session Score Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .container {
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Score Tracker</h2>
+
+        <p>Local Score: <span id="localScore">0</span></p>
+        <p>Session Score: <span id="sessionScore">0</span></p>
+
+        <button id="incrementBtn">Increment Score</button>
+    </div>
+
+    <script>
+        let localScore = Number(localStorage.getItem("localScore")) || 0;
+        let sessionScore = Number(sessionStorage.getItem("sessionScore")) || 0;
+
+        const localScoreElement = document.getElementById("localScore");
+        const sessionScoreElement = document.getElementById("sessionScore");
+        const incrementBtn = document.getElementById("incrementBtn");
+
+        function updateUI() {
+            localScoreElement.textContent = localScore;
+            sessionScoreElement.textContent = sessionScore;
+        }
+
+        updateUI();
+
+        incrementBtn.addEventListener("click", () => {
+            localScore++;
+            sessionScore++;
+
+            localStorage.setItem("localScore", localScore);
+            sessionStorage.setItem("sessionScore", sessionScore);
+
+            updateUI();
+        });
+    </script>
+</body>
+</html>
